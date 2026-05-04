@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Servicio de Eventos | Premium Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="form-container">
+        <header>
+            <h1>Gestión Integral de Eventos</h1>
+            <p>Documento de planificación técnica y logística para experiencias exclusivas.</p>
+        </header>
+
+        <form id="event-form">
+            <div class="form-group-row">
+                <div class="form-group">
+                    <label for="clientName">Titular del Evento / Razón Social</label>
+                    <input type="text" id="clientName" name="clientName" placeholder="Ej. Corporación Internacional S.A." required>
+                </div>
+                <div class="form-group">
+                    <label for="eventType">Tipo de Evento</label>
+                    <select id="eventType" name="eventType" required>
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="boda">Boda</option>
+                        <option value="corporativo">Evento Corporativo</option>
+                        <option value="cumpleanos">Cumpleaños / Fiesta</option>
+                        <option value="conferencia">Conferencia</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    <label for="eventDate">Fecha del Evento</label>
+                    <input type="date" id="eventDate" name="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventTime">Hora de Inicio</label>
+                    <input type="time" id="eventTime" name="eventTime" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Ubicación / Salón</label>
+                <div class="input-with-button">
+                    <div class="input-icon-wrapper">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <input type="text" id="location" name="location"
+                            placeholder="Ej: Finca Los Jardines de Cristal, Av. del Bosque..." required>
+                    </div>
+                    <button type="button" class="action-btn maps-btn" id="open-maps-btn">
+                        Abrir Maps ↗
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    <label for="guests" style="display: flex; justify-content: space-between; align-items: center;">
+                        Número de Invitados (Adultos)
+                        <span id="guests-display"
+                            style="color: var(--accent-color); font-weight: 700; font-size: 1.2rem;">150</span>
+                    </label>
+                    <input type="range" id="guests" name="guests" min="1" max="1000" value="150" class="custom-slider"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="contactPhone">Teléfono de Contacto</label>
+                    <input type="tel" id="contactPhone" name="contactPhone" placeholder="+34 600 000 000" required>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    <label for="teens" style="display: flex; justify-content: space-between; align-items: center;">
+                        Número de Adolescentes
+                        <span id="teens-display"
+                            style="color: var(--accent-color); font-weight: 700; font-size: 1.2rem;">0</span>
+                    </label>
+                    <input type="range" id="teens" name="teens" min="0" max="200" value="0" class="custom-slider">
+                </div>
+                <div class="form-group">
+                    <label for="children" style="display: flex; justify-content: space-between; align-items: center;">
+                        Número de Niños
+                        <span id="children-display"
+                            style="color: var(--accent-color); font-weight: 700; font-size: 1.2rem;">0</span>
+                    </label>
+                    <input type="range" id="children" name="children" min="0" max="200" value="0" class="custom-slider">
+                </div>
+            </div>
+            <!-- Planificador Dinámico (Smart Timeline) -->
+            <div class="timeline-section">
+                <div class="timeline-header-center">
+                    <span class="timeline-badge"><span class="icon">📅</span> SMART TIMELINE</span>
+                    <h2>Planificador Dinámico</h2>
+                    <p>Personaliza tu cronograma según el tipo de evento.</p>
+                </div>
+
+                <datalist id="timeline-actions-list">
+                    <option value="PREPARATIVOS"></option>
+                    <option value="CEREMONIA"></option>
+                    <option value="CÓCTEL"></option>
+                    <option value="CENA"></option>
+                    <option value="FIESTA / BAILE"></option>
+                    <option value="MÚSICA EN VIVO"></option>
+                    <option value="COMIDA / CENA"></option>
+                    <option value="ACTIVIDAD GENERAL"></option>
+                    <option value="RECEPCIÓN"></option>
+                    <option value="BIENVENIDA"></option>
+                    <option value="PREMIOS"></option>
+                    <option value="CLAUSURA"></option>
+                    <option value="PONENCIA"></option>
+                    <option value="COFFEE BREAK"></option>
+                    <option value="MESA REDONDA"></option>
+                    <option value="NETWORKING"></option>
+                    <option value="WORKSHOP"></option>
+                    <option value="CIERRE"></option>
+                    <option value="ROMPEHIELOS"></option>
+                    <option value="ACTIVIDAD"></option>
+                    <option value="CELEBRACIÓN"></option>
+                </datalist>
+
+                <div class="timeline-layout">
+                    <!-- Left Column: Blocks -->
+                    <div class="timeline-main">
+                        <div class="timeline-categories">
+                            <span class="timeline-cat-label">SELECCIONA CATEGORÍA</span>
+                            <div class="timeline-cat-buttons" id="timeline-cats">
+                                <button type="button" class="cat-btn active" data-cat="boda">Boda</button>
+                                <button type="button" class="cat-btn" data-cat="gala">Gala / Premios</button>
+                                <button type="button" class="cat-btn" data-cat="corporativo">Corporativo /
+                                    Conferencia</button>
+                                <button type="button" class="cat-btn" data-cat="social">Social / Cumpleaños</button>
+                            </div>
+                        </div>
+
+                        <div class="timeline-blocks" id="timeline-blocks">
+                            <!-- Blocks injected by JS -->
+                        </div>
+
+                        <button type="button" class="add-block-btn" id="add-timeline-block">+ AÑADIR BLOQUE DE
+                            BODA</button>
+                    </div>
+
+                    <!-- Right Column: Assistant -->
+                    <div class="timeline-assistant">
+                        <div class="assistant-header">
+                            <h3>Asistente Virtual <span class="assistant-dot"></span></h3>
+                        </div>
+
+                        <div class="assistant-warnings" id="assistant-warnings">
+                            <!-- Warnings injected by JS -->
+                        </div>
+
+                        <div class="assistant-tips">
+                            <h4>TIPS DE ORGANIZACIÓN</h4>
+                            <ul class="tips-list">
+                                <li><span class="icon">ⓘ</span> Las actividades tipo "Preparativos" suelen requerir
+                                    margen de maniobra.</li>
+                                <li><span class="icon">ⓘ</span> Considera el tiempo de desplazamiento de los invitados
+                                    entre áreas.</li>
+                            </ul>
+                        </div>
+
+                        <button type="button" class="save-project-btn"
+                            onclick="alert('Ejecutando simulación...\n¡El cronograma es viable!\nProyecto Guardado.')">GUARDAR
+                            PROYECTO &gt;</button>
+                    </div>
+                </div>
+            </div>
+
+<!-- Gestión de Mesas -->
+            <div class="table-management-section">
+                <div class="table-slider-container">
+                    <div class="slider-header">
+                        <div>
+                            <h3>Configuración de Unidades</h3>
+                            <p>Defina la capacidad operativa y distribución de asistentes.</p>
+                        </div>
+                        <div class="slider-value" id="table-count-display">16</div>
+                    </div>
+                    <input type="range" id="table-count" min="1" max="100" value="16" class="table-slider">
+                </div>
+
+                <div class="tables-grid-header">
+                    <h3>Mesas</h3>
+                    <p>Haz clic en una celda para añadir los invitados que se sentarán allí.</p>
+                </div>
+
+                <div class="tables-grid" id="tables-grid">
+                    <!-- Las celdas se generarán aquí con JS -->
+                </div>
+            </div>
+
+            <!-- Planificador de Espacio -->
+            <div class="planner-section">
+                <div class="planner-header">
+                    <div>
+                        <h3>Arquitectura de Espacios</h3>
+                        <p class="planner-desc">Distribución técnica de elementos. <b>Doble clic</b> para rotación precisa.</p>
+                    </div>
+                    <button type="button" class="clear-btn" id="clear-canvas">Limpiar Campo</button>
+                </div>
+
+                <div class="planner-canvas" id="planner-canvas">
+                    <!-- Drop zone -->
+                </div>
+
+                <div class="planner-toolbar">
+                    <div class="toolbar-group dark-group">
+                        <span class="group-label">PRODUCCIÓN</span>
+                        <div class="draggable-items">
+                            <div class="drag-item stage" draggable="true" data-type="stage">ESCENARIO</div>
+                            <div class="drag-item screen" draggable="true" data-type="screen">PANTALLA LED</div>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-group light-group">
+                        <span class="group-label">MOBILIARIO</span>
+                        <div class="draggable-items">
+                            <div class="drag-item table-square" draggable="true" data-type="table-square">CUA</div>
+                            <div class="drag-item table-round" draggable="true" data-type="table-round">RED</div>
+                            <div class="drag-item table-rect" draggable="true" data-type="table-rect">RECT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <iframe src="sillas.html" style="width: 100%; height: 1900px; border: none;"></iframe>
+
+            <!-- Registro de Alérgenos -->
+            <div class="allergens-section" id="allergens-section-container">
+                <div class="allergens-header">
+                    <h2>Protocolo de Seguridad Alimentaria</h2>
+                    <p>Registro preventivo de asistentes con requerimientos dietéticos especiales</p>
+                </div>
+                <div class="allergens-grid" id="allergens-grid">
+                    <!-- Cards will be injected here via JS -->
+                </div>
+
+                <!-- Modal de Alérgenos (Local) -->
+                <div class="allergen-local-overlay" id="allergen-modal-overlay">
+                    <div class="allergen-modal">
+                        <div class="allergen-modal-header">
+                            <h3>Registrar Personas</h3>
+                            <button type="button" class="close-btn" id="close-allergen-modal"
+                                style="background:none; border:none; font-size:1.5rem; color:#64748b; cursor:pointer;">&times;</button>
+                        </div>
+                        <div class="allergen-modal-body">
+                            <div class="allergen-count-display">
+                                <span id="allergen-modal-count" class="allergen-modal-number">0</span>
+                                <span class="allergen-modal-label">PERSONAS</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="0" class="allergen-slider"
+                                id="allergen-modal-slider">
+                            <div class="allergen-category-info">
+                                <span class="category-label">Categoría:</span>
+                                <h4 id="allergen-modal-category">Gluten</h4>
+                            </div>
+                            <button type="button" class="allergen-confirm-btn" id="allergen-confirm-btn">CONFIRMAR
+                                REGISTRO</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Catálogo de Eventos / Menús -->
+            <div class="menu-catalog-section">
+                <div class="menu-header">
+                    <h2>PORTFOLIO GASTRONÓMICO 2026</h2>
+                    <p>Excelencia culinaria y diseño de experiencias sensoriales</p>
+                </div>
+
+                <div class="menu-content" id="menu-content">
+                    <!-- Contenido inyectado vía JS -->
+                </div>
+
+                <div class="menu-nav">
+                    <button type="button" class="menu-nav-btn prev-btn" id="menu-prev-btn">&lt; Anterior</button>
+                    <div class="menu-pagination-dots" id="menu-pagination-dots">
+                        <!-- Puntos de paginación inyectados vía JS -->
+                    </div>
+                    <button type="button" class="menu-nav-btn next-btn" id="menu-next-btn">Siguiente &gt;</button>
+                </div>
+            </div>
+            <!-- Catálogo de Bebidas -->
+
+            <!-- Catálogo de Bebidas -->
+            <div class="drinks-catalog-section">
+                <div class="catalog-header">
+                    <div>
+                        <h2>Bodega y Destilados</h2>
+                        <p>Selección premium para su servicio de hostelería</p>
+                    </div>
+                    <div class="barra-libre-toggle" id="barra-libre-toggle-container">
+                        <label for="barraLibre">Barra Libre</label>
+                        <label class="switch">
+                            <input type="checkbox" id="barraLibre">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="drinks-catalog-main">
+                    <div class="catalog-content">
+                        <div class="catalog-nav">
+                            <button type="button" class="nav-btn prev-btn" id="prev-page">&lt;</button>
+                            <div class="page-indicator">
+                                <span class="icon" id="page-icon">💧</span> PÁGINA <span id="current-page">1</span> DE 5
+                                <h3 id="category-title">Agua</h3>
+                            </div>
+                            <button type="button" class="nav-btn next-btn" id="next-page">&gt;</button>
+                        </div>
+
+                        <div class="catalog-items" id="catalog-items">
+                            <!-- Items will be injected here via JS -->
+                        </div>
+
+                        <div class="pagination-dots" id="pagination-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+
+                    <div class="special-requests">
+                        <h4><span class="icon">🎯</span> Peticiones especiales</h4>
+                        <p>¿Deseas alguna marca específica de alcohol o una bebida que no aparece en la lista? Escríbela
+                            aquí:</p>
+                        <div class="request-input-group">
+                            <input type="text" id="special-drink-request"
+                                placeholder="Ej: Ron Zacapa 23, Ginebra Hendricks...">
+                            <button type="button" class="send-request-btn">ENVIAR</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="barra-libre-lock-screen" id="barra-libre-lock-screen" style="display: none;">
+                    <div class="lock-icon-container">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3>Protocolo de Consumo Ilimitado</h3>
+                    <p>El catálogo detallado ha sido simplificado. Se aplicará el régimen de barra libre estándar.</p>
+                    <a href="#" id="volver-catalogo">Volver al catálogo manual</a>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="specialInstructions">Instrucciones Especiales</label>
+                <textarea id="specialInstructions" name="specialInstructions" rows="4"
+                    placeholder="Cualquier detalle adicional que debamos considerar..."></textarea>
+            </div>
+
+            <!-- Configurador de Eventos -->
+
+            <!-- Configurador de Eventos -->
+            <div class="configurator-section" id="configurator-section">
+                <div class="config-header-center">
+                    <h2>Configurador de Eventos</h2>
+                    <p>Selecciona nuestros servicios exclusivos o gestiona tus propios proveedores pagando únicamente el
+                        canon por uso de instalaciones.</p>
+                </div>
+
+                <div class="config-group">
+                    <h3 class="config-group-title"><span class="icon">👥</span> Nuestro Equipo</h3>
+                    <div class="config-grid" id="internal-services-grid">
+                        <!-- Cards injected by JS -->
+                    </div>
+                </div>
+
+                <div class="config-warning-box">
+                    <div class="warning-icon-box">⚖️</div>
+                    <div class="warning-content">
+                        <h4>¿Prefieres traer a tu propio equipo?</h4>
+                        <p>Aceptamos proveedores externos bajo una tasa del 15% del valor de mercado del servicio por
+                            concepto de logística, limpieza, electricidad y uso de instalaciones.</p>
+                    </div>
+                </div>
+
+                <div class="config-group">
+                    <h3 class="config-group-title"><span class="icon">👤</span> Equipo del Cliente</h3>
+                    <div class="config-grid" id="external-services-grid">
+                        <!-- Cards injected by JS -->
+                    </div>
+                </div>
+
+                <div class="config-summary-bar">
+                    <div class="summary-info">
+                        <span class="services-count">Servicios añadidos: <span id="config-count">0</span></span>
+                        <div class="total-price">Total: <span id="config-total">0</span>€</div>
+                    </div>
+                    <button type="button" class="btn-presupuesto" onclick="alert('Presupuesto calculado.')">Ver
+                        Presupuesto</button>
+                </div>
+            </div>
+            <iframe src="index2.html" style="width: 100%; height: 1000px; border: none;"></iframe>
+            <!-- Especificaciones Técnicas -->
+            <div class="tech-specs-section">
+                <h3 class="tech-specs-title"><span class="icon">ℹ️</span> Especificaciones Técnicas</h3>
+
+                <div class="tech-specs-grid">
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <span class="tech-icon">🕒</span>
+                            <h4>Horarios de Montaje</h4>
+                        </div>
+                        <p>Acceso para montaje 4 horas antes del inicio. Desmontaje en un máximo de 2 horas post-evento.
+                        </p>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <span class="tech-icon">🛡️</span>
+                            <h4>Seguro y Responsabilidad</h4>
+                        </div>
+                        <p>Certificado de RC vigente obligatorio para externos. No respondemos por daños en equipos
+                            ajenos.</p>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <span class="tech-icon">⚡</span>
+                            <h4>Capacidad Técnica</h4>
+                        </div>
+                        <p>Tomas 220V estándar. Equipos trifásicos requieren aviso previo de 72 horas.</p>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <span class="tech-icon">📄</span>
+                            <h4>Normativa de la Finca</h4>
+                        </div>
+                        <p>Prohibido confeti plástico. Límite de sonido 90dB a partir de las 00:00h.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información de Referencia / Contacto -->
+            <div class="contact-footer-section">
+                <div class="contact-info-col">
+                    <h2>Palacio de Cristal</h2>
+                    <p class="salon-subtitle">Luxury Event Venue & Botanic Gardens</p>
+                    <p>Nuestro departamento de *Event Management* queda a su disposición para coordinar los detalles técnicos de su proyecto.</p>
+
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="c-icon">📞</div>
+                            <div class="c-text">
+                                <span class="c-label">RECEPCIÓN VIP</span>
+                                <span class="c-value">+34 910 555 888</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="c-icon">✉️</div>
+                            <div class="c-text">
+                                <span class="c-label">CONSERJERÍA DE EVENTOS</span>
+                                <span class="c-value">vip@palaciosentidos.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="c-icon">📍</div>
+                            <div class="c-text">
+                                <span class="c-label">NUESTRAS INSTALACIONES</span>
+                                <span class="c-value">Paseo de la Realeza, 77, 28005 Madrid</span>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Paseo+de+la+Realeza,+77,+28005+Madrid"
+                                    target="_blank" class="footer-maps-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    Ver en Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-col">
+                    <h3>Envíanos un mensaje</h3>
+                    <input type="text" placeholder="Tu nombre completo" class="footer-input">
+                    <input type="email" placeholder="Correo electrónico" class="footer-input">
+                    <textarea placeholder="¿En qué podemos ayudarte?" class="footer-textarea"></textarea>
+                    <button type="button" class="footer-btn">Enviar Mensaje</button>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6072.418692384095!2d-3.697606510016379!3d40.448503280061175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4228e4ad4c6117%3A0xcd1cb3399c45ee80!2sP.%C2%BA%20de%20la%20Castellana%2C%2077%2C%20Tetu%C3%A1n%2C%2028046%20Madrid!5e0!3m2!1ses!2ses!4v1777419390227!5m2!1ses!2ses" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="final-submit">
+                <span>Finalizar y Sincronizar Proyecto</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <div id="toast" class="toast">¡Formulario enviado con éxito!</div>
+
+    <!-- Modal for Guests -->
+    <div class="modal-overlay" id="guest-modal-overlay">
+        <div class="guest-modal">
+            <h3 id="modal-table-title">Mesa #1</h3>
+            <p style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-secondary);">Añade los invitados que se
+                sentarán en esta mesa.</p>
+
+            <form class="add-guest-form" id="add-guest-form">
+                <input type="text" id="new-guest-name" placeholder="Nombre del invitado..." required>
+                <button type="submit">Añadir</button>
+            </form>
+
+            <div class="guest-list" id="guest-list">
+                <!-- Guests will be listed here -->
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="close-modal-btn" id="close-modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

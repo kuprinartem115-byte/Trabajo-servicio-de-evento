@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Eventos Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .category-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .service-card-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .nav-link {
+            @apply hover:text-blue-600 font-semibold px-4 flex items-center gap-2 transition-colors whitespace-nowrap;
+        }
+        .theme-card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Cabecera / Hero -->
+    <header class="category-header h-[45vh] flex flex-col items-center justify-center text-white text-center px-4">
+        <h1 class="text-5xl md:text-7xl font-bold mb-4">Eventos Elite</h1>
+        <p class="text-xl max-w-3xl opacity-90">La excelencia en cada detalle. Descubre nuestra exclusiva selección de servicios para eventos de alto nivel.</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="sticky top-0 bg-white shadow-md z-50 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 flex py-4 items-center gap-2">
+            <a href="#decoracion" class="nav-link"><i class="fas fa-paint-brush text-blue-500"></i> Decoración</a>
+            <a href="#espectaculos" class="nav-link"><i class="fas fa-microphone-alt text-blue-500"></i> Espectáculos</a>
+            <a href="#bailarines" class="nav-link"><i class="fas fa-walking text-blue-500"></i> Bailarines</a>
+            <a href="#tematizacion" class="nav-link"><i class="fas fa-masks-theater text-blue-500"></i> Tematización</a>
+            <a href="#vehiculos" class="nav-link"><i class="fas fa-car text-blue-500"></i> Vehículos</a>
+            <a href="#fuegos" class="nav-link"><i class="fas fa-firework text-blue-500"></i> Fuegos</a>
+            <a href="#carpas" class="nav-link"><i class="fas fa-campground text-blue-500"></i> Carpas</a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-16 space-y-32">
+
+        <!-- Decoración Integral -->
+        <section id="decoracion">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-16 bg-blue-500"></div>
+                <h2 class="text-4xl font-bold">Decoración Integral</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:-translate-y-2">
+                    <img src="https://decofilia.com/wp-content/uploads/2017/05/decoracion-altar-boda-06.jpg" alt="Altar de Ceremonia" class="service-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Altar de Ensueño</h3>
+                        <p class="text-sm text-gray-600 mb-4">Escenarios románticos y personalizados para ceremonias inolvidables.</p>
+                        <button onclick="contactar('Altar de Ceremonia')" class="w-full py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition font-bold">Contratar</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:-translate-y-2">
+                    <img src="https://eventosaloe.com/wp-content/uploads/2024/03/aloebyvera-bodas-decoracion-2.webp" alt="Decoración de Pasillo" class="service-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Pasillo Floral VIP</h3>
+                        <p class="text-sm text-gray-600 mb-4">Caminos decorados con elegancia para una entrada espectacular.</p>
+                        <button onclick="contactar('Decoración Pasillo')" class="w-full py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition font-bold">Contratar</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:-translate-y-2">
+                    <img src="https://as1.ftcdn.net/jpg/04/19/14/58/1000_F_419145873_ZxKpUP3xxGmBnq0bnf9jqfumq8CA9AYY.jpg" alt="Centro de Mesa" class="service-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Banquetes de Gala</h3>
+                        <p class="text-sm text-gray-600 mb-4">Centros de mesa y mantelería fina para cenas de alta gama.</p>
+                        <button onclick="contactar('Decoración Banquete')" class="w-full py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition font-bold">Contratar</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:-translate-y-2">
+                    <img src="https://arreglosfloralesmadrid.com/wp-content/uploads/2016/05/arreglos-florales-madrid-8.jpg" alt="Arreglos Artísticos" class="service-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Diseño Floral Elite</h3>
+                        <p class="text-sm text-gray-600 mb-4">Composiciones artísticas de temporada para ambientes selectos.</p>
+                        <button onclick="contactar('Diseño Floral Elite')" class="w-full py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition font-bold">Contratar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Espectáculos en Vivo -->
+        <section id="espectaculos">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-16 bg-blue-500"></div>
+                <h2 class="text-4xl font-bold">Espectáculos en Vivo</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl">
+                    <img src="https://www.eventosbarcelona.com/wp-content/uploads/2024/04/C4.jpg" alt="Música Aérea" class="service-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Música en Suspensión</h3>
+                        <p class="text-sm text-gray-600 mb-4">Interpretaciones artísticas en el aire que combinan música y danza.</p>
+                        <button onclick="contactar('Música en Suspensión')" class="w-full py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-bold">Solicitar info</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl">
+                    <img src="https://www.7rojo.com/assets/themes/yootheme/cache/b2/thb-7rojo-magia-en-tu-evento-b2f440c3.jpeg" alt="Magia de Eventos" class="service-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Magia de Impacto</h3>
+                        <p class="text-sm text-gray-600 mb-4">Ilusionismo interactivo diseñado para eventos corporativos y bodas VIP.</p>
+                        <button onclick="contactar('Magia de Impacto')" class="w-full py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-bold">Solicitar info</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1526218626217-dc65a29bb444?auto=format&fit=crop&w=800&q=80" alt="Cantante Solista" class="service-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Voz Soul & Jazz</h3>
+                        <p class="text-sm text-gray-600 mb-4">Cantantes internacionales para amenizar cócteles y recepciones.</p>
+                        <button onclick="contactar('Cantante Jazz')" class="w-full py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-bold">Solicitar info</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl">
+                    <img src="https://airshow.es/wp-content/uploads/insupe.jpg" alt="Acrobacia Aérea" class="service-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Acróbatas Internacionales</h3>
+                        <p class="text-sm text-gray-600 mb-4">Performances físicas extremas y danza vertical de gran formato.</p>
+                        <button onclick="contactar('Acróbatas Internacionales')" class="w-full py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-bold">Solicitar info</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grupo de Bailarines -->
+        <section id="bailarines" class="bg-blue-50 -mx-4 px-4 py-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="h-1 w-16 bg-blue-500"></div>
+                    <h2 class="text-4xl font-bold">Grupo de Bailarines</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="group overflow-hidden rounded-2xl bg-white shadow-xl">
+                        <div class="relative h-64">
+                            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" alt="Ballet Clásico" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-1">Ballet Neoclásico</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mb-3">Elegancia Pura</p>
+                            <button onclick="contactar('Ballet Neoclásico')" class="w-full py-2 bg-gray-900 text-white rounded-lg hover:bg-blue-600 transition font-bold">Reservar</button>
+                        </div>
+                    </div>
+                    <div class="group overflow-hidden rounded-2xl bg-white shadow-xl">
+                        <div class="relative h-64">
+                            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80" alt="Baile Moderno" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-1">Urban Dance Crew</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mb-3">Energía y Ritmo</p>
+                            <button onclick="contactar('Urban Dance')" class="w-full py-2 bg-gray-900 text-white rounded-lg hover:bg-blue-600 transition font-bold">Reservar</button>
+                        </div>
+                    </div>
+                    <div class="group overflow-hidden rounded-2xl bg-white shadow-xl">
+                        <div class="relative h-64">
+                            <img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=800&q=80" alt="Flamenco" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-1">Pasión Flamenca</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mb-3">Tradición y Fuerza</p>
+                            <button onclick="contactar('Show Flamenco')" class="w-full py-2 bg-gray-900 text-white rounded-lg hover:bg-blue-600 transition font-bold">Reservar</button>
+                        </div>
+                    </div>
+                    <div class="group overflow-hidden rounded-2xl bg-white shadow-xl">
+                        <div class="relative h-64">
+                            <img src="https://images.unsplash.com/photo-1516478177764-9fe5bd7e9717?auto=format&fit=crop&w=800&q=80" alt="Bailes de Salón" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-1">Tango & Ballroom</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mb-3">Sofisticación</p>
+                            <button onclick="contactar('Bailes de Salón')" class="w-full py-2 bg-gray-900 text-white rounded-lg hover:bg-blue-600 transition font-bold">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tematización del Evento -->
+        <section id="tematizacion">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-16 bg-blue-500"></div>
+                <h2 class="text-4xl font-bold">Tematización del Evento</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:scale-[1.02] cursor-pointer" onclick="contactar('Temática Oriental Samurái')">
+                    <img src="https://www.eventoplus.com/wp-content/uploads/eventoplus/imgsxml/galerias/casos/3680/big-fotogeisgaysamuri168-1024x684.jpg" alt="Temática Oriental" class="theme-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Honor & Tradición</h3>
+                        <p class="text-sm text-gray-600">Sumérgete en la elegancia del Japón feudal con una ambientación samurái exclusiva.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:scale-[1.02] cursor-pointer" onclick="contactar('Temática Gran Gatsby')">
+                    <img src="https://s1.abcstatics.com/Media/201305/12/grangatsby--644x362.jpg" alt="Temática Gran Gatsby" class="theme-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Gran Gatsby</h3>
+                        <p class="text-sm text-gray-600">El glamour de los años 20: dorado, plumas y una fiesta inolvidable al estilo de Long Island.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:scale-[1.02] cursor-pointer" onclick="contactar('Temática Épica Fantástica')">
+                    <img src="https://i.ytimg.com/vi/ki9sSUW1waA/maxresdefault.jpg" alt="Temática Épica" class="theme-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mundo Fantástico</h3>
+                        <p class="text-sm text-gray-600">Escenarios de película con dragones, caballeros y una inmersión total en la fantasía.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:scale-[1.02] cursor-pointer" onclick="contactar('Temática Rústica Romántica')">
+                    <img src="https://e00-telva.uecdn.es/imagenes/2015/01/02/novias/1420189012_17.jpg" alt="Temática Rústica" class="theme-card-img">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Elegancia Rústica</h3>
+                        <p class="text-sm text-gray-600">La calidez de la naturaleza combinada con el lujo sutil de una boda en el campo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicio de Vehículos -->
+        <section id="vehiculos" class="bg-gray-100 -mx-4 px-4 py-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="h-1 w-16 bg-blue-500"></div>
+                    <h2 class="text-4xl font-bold">Servicio de Vehículos</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col transition-transform hover:scale-105">
+                        <img src="https://mburgoscars.es/wp-content/uploads/2022/04/IMG_2660.jpeg" alt="Mercedes-Benz Clásico" class="h-40 object-cover w-full">
+                        <div class="p-5 flex-grow">
+                            <h3 class="font-bold text-lg mb-1">Mercedes Clásico</h3>
+                            <button onclick="contactar('Mercedes Clásico')" class="w-full mt-4 py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-semibold text-sm">Info</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col transition-transform hover:scale-105">
+                        <img src="https://navarracapital.es/wp-content/uploads/2019/11/Audi-A6-55-TFSIe-quattro-frontal.jpg" alt="Audi de Lujo" class="h-40 object-cover w-full">
+                        <div class="p-5 flex-grow">
+                            <h3 class="font-bold text-lg mb-1">Executive Luxury</h3>
+                            <button onclick="contactar('Audi Executive')" class="w-full mt-4 py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-semibold text-sm">Info</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col transition-transform hover:scale-105">
+                        <img src="https://phantom-expansion.uecdn.es/c0fe1934300b061d247df4d3977947ca/crop/4x2/686x386/f/webp/assets/multimedia/imagenes/2025/07/24/17533538966162.jpg" alt="Superdeportivo" class="h-40 object-cover w-full">
+                        <div class="p-5 flex-grow">
+                            <h3 class="font-bold text-lg mb-1">Superdeportivo</h3>
+                            <button onclick="contactar('Superdeportivo')" class="w-full mt-4 py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-semibold text-sm">Info</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col transition-transform hover:scale-105">
+                        <img src="https://www.lavanguardia.com/files/content_image_mobile_filter/uploads/2020/08/12/5f33e503a1919.jpeg" alt="Limusina" class="h-40 object-cover w-full">
+                        <div class="p-5 flex-grow">
+                            <h3 class="font-bold text-lg mb-1">Limusina VIP</h3>
+                            <button onclick="contactar('Limusina VIP')" class="w-full mt-4 py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-semibold text-sm">Info</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col transition-transform hover:scale-105">
+                        <img src="https://www.grupopacopepe.com/wp-content/uploads/2016/03/autobus-71-plazas-scaled.jpg" alt="Autobús" class="h-40 object-cover w-full">
+                        <div class="p-5 flex-grow">
+                            <h3 class="font-bold text-lg mb-1">Autobús</h3>
+                            <button onclick="contactar('Autobús Invitados')" class="w-full mt-4 py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition font-semibold text-sm">Info</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fuegos Artificiales y Shows -->
+        <section id="fuegos">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-16 bg-blue-500"></div>
+                <h2 class="text-4xl font-bold">Fuegos Artificiales y Shows</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row transition-all hover:shadow-xl">
+                    <img src="https://www.andaluciainformacion.es/asset/thumbnail,1280,720,center,center/media/andaluciainformacion/images/2026/04/25/2026042507074336625.jpg" alt="Fuegos Artificiales Gala" class="w-full md:w-56 h-56 md:h-full object-cover">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-2">Gran Gala Pirotécnica</h3>
+                        <p class="text-gray-600 text-sm mb-4">Cierre de lujo con los mejores efectos del mundo en altura.</p>
+                        <button onclick="contactar('Fuegos Gran Gala')" class="text-blue-600 font-bold hover:underline">Solicitar info →</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row transition-all hover:shadow-xl">
+                    <img src="https://www.allumee.com/wp-content/plugins/phastpress/phast.php/c2VydmljZT1pbWFnZXMmc3JjPWh0dHBzJTNBJTJGJTJGd3d3LmFsbHVtZWUuY29tJTJGd3AtY29udGVudCUyRnVwbG9hZHMlMkYyMDI1JTJGMDclMkZTb2lyZWUtZXhjZXB0aW9ubmVsbGUtYS1Sb3F1ZWZvcnQtMTAyNHg1NzYuanBnJmNhY2hlTWFya2VyPTE3NzE0MzYzNjktNjEzODkmdG9rZW49MWFmMjU5YjJmZGE1Mzg1Yw.q.jp" alt="Show Tecnológico" class="w-full md:w-56 h-56 md:h-full object-cover">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-2">Show de Luz Inmersivo</h3>
+                        <p class="text-gray-600 text-sm mb-4">Experiencia visual de vanguardia combinando láseres y mapping.</p>
+                        <button onclick="contactar('Show Luz Inmersivo')" class="text-blue-600 font-bold hover:underline">Solicitar info →</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row transition-all hover:shadow-xl">
+                    <img src="https://fotografias-2.larazon.es/clipping/cmsimages02/2023/07/14/B5725650-FBA0-46F8-8532-BD87FE8EB8B9/espectaculo-drones-fiesta-vino-burdeos_98.jpg?crop=2500,1407,x0,y114&width=1900&height=1069&optimize=low&format=webply" alt="Show de Drones" class="w-full md:w-56 h-56 md:h-full object-cover">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-2">Coreografía de Drones</h3>
+                        <p class="text-gray-600 text-sm mb-4">Figuras y mensajes personalizados con tecnología LED aérea.</p>
+                        <button onclick="contactar('Show Drones')" class="text-blue-600 font-bold hover:underline">Solicitar info →</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row transition-all hover:shadow-xl">
+                    <img src="https://cdn.unotv.com/images/2025/10/fuego-drones-china-172136-1024x576.jpg" alt="Drones Pirotécnicos" class="w-full md:w-56 h-56 md:h-full object-cover">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-2">Pirotecnia Digital</h3>
+                        <p class="text-gray-600 text-sm mb-4">La evolución de los fuegos: drones lanzando destellos sincronizados.</p>
+                        <button onclick="contactar('Pirotecnia Digital')" class="text-blue-600 font-bold hover:underline">Solicitar info →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carpas y Estructuras -->
+        <section id="carpas" class="pb-24">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-16 bg-blue-500"></div>
+                <h2 class="text-4xl font-bold">Carpas y Estructuras</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group relative overflow-hidden rounded-2xl h-80 shadow-lg cursor-pointer" onclick="contactar('Carpa Versátil Elegante')">
+                    <img src="https://piturda.com/wp-content/uploads/alquiler-de-carpas-para-eventos-la-solucion-versatil-y-elegante-para-crear-espacios-unicos.jpg" alt="Carpa Versátil" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <h3 class="text-xl font-bold">Espacios Únicos</h3>
+                        <p class="text-xs opacity-80 mt-1">Versatilidad y elegancia para cualquier entorno.</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-80 shadow-lg cursor-pointer" onclick="contactar('Carpa Danico Deluxe')">
+                    <img src="https://casasdanico.com/wp-content/uploads/2021/08/Carpas-para-eventos-Danico.jpg" alt="Carpa Deluxe" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <h3 class="text-xl font-bold">Residencial Deluxe</h3>
+                        <p class="text-xs opacity-80 mt-1">Confort máximo para recepciones privadas.</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-80 shadow-lg cursor-pointer" onclick="contactar('Estructura Profesional')">
+                    <img src="https://fosati.com/wp-content/uploads/2018/08/carpas-portada-ret.png" alt="Estructura Profesional" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <h3 class="text-xl font-bold">Logística Profesional</h3>
+                        <p class="text-xs opacity-80 mt-1">Sistemas modulares de gran envergadura.</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-80 shadow-lg cursor-pointer" onclick="contactar('Carpa Transparente Premium')">
+                    <img src="https://www.grupozaka.com/uploads/1/4/2/8/14285392/carpa-transparente_orig.jpeg" alt="Carpa Transparente Premium" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <h3 class="text-xl font-bold">Cristal Premium</h3>
+                        <p class="text-xs opacity-80 mt-1">Visión total del paisaje con protección total.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Contacto -->
+    <div id="contactModal" class="fixed inset-0 bg-black/70 hidden z-[100] flex items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-3xl hover:text-blue-600 transition-colors">&times;</button>
+            <h3 class="text-2xl font-bold mb-2 font-serif">Solicitar Reserva</h3>
+            <p class="text-gray-600 mb-6">Estás solicitando: <span id="selectedService" class="font-bold text-blue-600"></span></p>
+            <form class="space-y-4">
+                <input type="text" class="w-full border-gray-200 border-2 rounded-xl p-3 focus:border-blue-500 outline-none" placeholder="Nombre completo">
+                <input type="email" class="w-full border-gray-200 border-2 rounded-xl p-3 focus:border-blue-500 outline-none" placeholder="Email de contacto">
+                <div class="flex gap-4">
+                    <input type="date" class="w-1/2 border-gray-200 border-2 rounded-xl p-3 focus:border-blue-500 outline-none">
+                    <input type="number" class="w-1/2 border-gray-200 border-2 rounded-xl p-3 focus:border-blue-500 outline-none" placeholder="Nº Invitados">
+                </div>
+                <textarea class="w-full border-gray-200 border-2 rounded-xl p-3 focus:border-blue-500 outline-none h-24" placeholder="Dinos qué tienes en mente..."></textarea>
+                <button type="button" onclick="confirmar()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-200">Enviar Solicitud</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-8 py-4 rounded-full opacity-0 transition-all duration-500 pointer-events-none z-[110] shadow-2xl flex items-center gap-3">
+        <i class="fas fa-check-circle text-green-400"></i>
+        <span>¡Solicitud enviada! Nos pondremos en contacto pronto.</span>
+    </div>
+
+    
+    <script>
+        function contactar(servicio) {
+            document.getElementById('selectedService').innerText = servicio;
+            document.getElementById('contactModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function confirmar() {
+            closeModal();
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            toast.classList.add('translate-y-[-20px]');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                toast.classList.remove('translate-y-[-20px]');
+            }, 4000);
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('contactModal')) closeModal();
+        }
+    </script>
+</body>
+</html>

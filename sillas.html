@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador de Eventos Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .page { display: none; }
+        .page.active { display: block; }
+        .card-selected { border: 2px solid #3b82f6; background-color: #f0f7ff; ring: 2px; ring-color: #3b82f6; }
+        
+        .image-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin-bottom: 0.75rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            transform: scale(1.4); 
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .group:hover .image-container img {
+            transform: scale(1.6); 
+        }
+
+        .image-placeholder {
+            background-color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            aspect-ratio: 1 / 1;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 1.5rem;
+            border: 1px dashed #cbd5e1;
+        }
+
+        /* Estilos para el Slider personalizado */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border: 2px solid white;
+        }
+
+        input[type=range]:active::-webkit-slider-thumb {
+            transform: scale(1.2);
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-900">
+
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-slate-800 tracking-tight">Catálogo de Alquiler</h1>
+            <p class="text-slate-500 mt-2">Personaliza cada detalle de tu celebración con piezas exclusivas</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="mb-8 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex justify-between mb-2">
+                <span id="step-label" class="text-xs font-bold text-blue-600 uppercase tracking-wider">Cargando...</span>
+                <span id="step-percentage" class="text-xs font-bold text-slate-400">0%</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2">
+                <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- App Container -->
+        <div id="app-content" class="bg-white rounded-3xl shadow-xl p-6 md:p-10 border border-slate-100">
+            
+            <!-- Category Pages -->
+            <div id="pages-container">
+                <!-- Content injected by JS -->
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between mt-10 pt-8 border-t border-slate-100">
+                <button id="prev-btn" onclick="prevPage()" class="px-8 py-3 rounded-xl font-semibold text-slate-500 hover:bg-slate-100 disabled:opacity-0 transition-all">
+                    Anterior
+                </button>
+                <button id="next-btn" onclick="nextPage()" class="px-8 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all">
+                    Siguiente
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Floating (visible at the end) -->
+        <div id="final-summary" class="hidden mt-8 p-8 bg-slate-900 text-white rounded-3xl shadow-2xl animate-in fade-in zoom-in duration-300">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <span class="bg-blue-500 w-2 h-8 rounded-full mr-3"></span>
+                Resumen de Cotización
+            </h2>
+            <div id="summary-items" class="space-y-3 mb-8 text-slate-300"></div>
+            <div class="flex justify-between items-center border-t border-slate-700 pt-6">
+                <span class="text-xl font-light text-slate-400">Total Neto Estimado:</span>
+                <span id="total-price" class="text-4xl font-black text-blue-400">$0.00</span>
+            </div>
+            <div class="mt-8 flex gap-4">
+                <button onclick="location.reload()" class="flex-1 py-4 bg-slate-800 text-white border border-slate-700 rounded-2xl font-bold hover:bg-slate-700 transition-colors">
+                    Reiniciar
+                </button>
+                <button class="flex-1 py-4 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-500 shadow-lg shadow-blue-900 transition-colors">
+                    Confirmar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const catalogData = [
+            {
+                id: 'sillas',
+                title: 'Sillas',
+                description: 'Asientos elegantes para la comodidad de sus invitados.',
+                moreLink: 'https://www.alquilereskava.com/70-alquiler-sillas-para-bodas-eventos',
+                options: [
+                    { name: 'Silla Miami', desc: 'Plegable Blanca Resina', price: 2.50, imageUrl: 'https://www.alquilereskava.com/160-thickbox_default/silla-miami.jpg' },
+                    { name: 'Silla Rattan natural', desc: 'Elegancia y calidez natural', price: 4.50, imageUrl: 'https://www.alquilereskava.com/4630-thickbox_default/silla-rattan-natural.jpg' },
+                    { name: 'Sillón Imperial', desc: 'Máximo confort y distinción real', price: 7.00, imageUrl: 'https://www.alquilereskava.com/2112-thickbox_default/sillon-imperial-.jpg' },
+                    { name: 'Personalizado', desc: 'Montaje de sillas propias del cliente', price: 1.50, imageUrl: null }
+                ]
+            },
+            {
+                id: 'vajilla',
+                title: 'Vajilla',
+                description: 'La base de una excelente presentación gastronómica.',
+                moreLink: 'https://www.alquilereskava.com/115-vajillas-completas',
+                options: [
+                    { name: 'Capiter', desc: 'Plato llano 31cm presentación', price: 3.00, imageUrl: 'https://www.alquilereskava.com/442-thickbox_default/plato-llano-31-cm-mod-capiter-bajo-plato-presentacion.jpg' },
+                    { name: 'Rocher', desc: 'Plato llano 15cm diseño moderno', price: 5.50, imageUrl: 'https://www.alquilereskava.com/4521-thickbox_default/plato-llano-15-cm-pan-mod-rocher.jpg' },
+                    { name: 'Square', desc: 'Plato 30x30cm Square Lujo', price: 9.00, imageUrl: 'https://www.alquilereskava.com/2297-thickbox_default/plato-llano-30x30-cm-modelo-square-bajo-platopresentacion.jpg' },
+                    { name: 'Personalizado', desc: 'Servicio para vajilla propia', price: 2.00, imageUrl: null }
+                ]
+            },
+            {
+                id: 'cristaleria',
+                title: 'Cristalería',
+                description: 'Brindis con estilo y transparencia cristalina.',
+                moreLink: 'https://www.alquilereskava.com/81-cristalerias-completas',
+                options: [
+                    { name: 'Vintage Cabernet', desc: 'Copa vino tinto 47 cl', price: 2.00, imageUrl: 'https://www.alquilereskava.com/2504-thickbox_default/copa-vino-tinto-47-cl.jpg' },
+                    { name: 'Revolution', desc: 'Cristal de diseño contemporáneo', price: 4.00, imageUrl: 'https://www.alquilereskava.com/c/85-small_default/revolution.jpg' },
+                    { name: 'Retro', desc: 'Copa vino 23 cl estilo clásico', price: 6.50, imageUrl: 'https://www.alquilereskava.com/2529-thickbox_default/copa-vino-23-cls.jpg' },
+                    { name: 'Personalizado', desc: 'Gestión de copas propias', price: 1.25, imageUrl: null }
+                ]
+            },
+            {
+                id: 'manteleria',
+                title: 'Mantelería',
+                description: 'Vistiendo las mesas con texturas y colores vibrantes.',
+                moreLink: 'https://www.alquilereskava.com/141-coleccion-luxury',
+                options: [
+                    { name: 'Mantelería Básica Blanca', desc: 'Servilleta Blanco Basic / Tergal', price: 8.00, imageUrl: 'https://www.alquilereskava.com/3622-thickbox_default/servilleta-blanco-basic.jpg' },
+                    { name: 'Azul Pastel', desc: 'Mantel redondo azul suave Premium', price: 15.00, imageUrl: 'https://www.alquilereskava.com/3555-thickbox_default/mantel-redondo-azul-pastel.jpg' },
+                    { name: 'Mantelería Blanco Labrado', desc: 'Mantel blanco labrado redondo 360cm Lujo', price: 25.00, imageUrl: 'https://www.alquilereskava.com/3573-thickbox_default/mantel-blanco-labrado-redondo-360-cm.jpg' },
+                    { name: 'Personalizado', desc: 'Planchado de manteles propios', price: 5.00, imageUrl: null }
+                ]
+            },
+            {
+                id: 'cuberteria',
+                title: 'Cubertería',
+                description: 'Detalles metálicos que marcan la distinción.',
+                moreLink: 'https://www.alquilereskava.com/71-cuberterias-completas',
+                options: [
+                    { name: 'North', desc: 'Cuchara mesa modelo North acero inox', price: 1.50, imageUrl: 'https://www.alquilereskava.com/253-thickbox_default/cuchara-mesa-modelo-north-acero-inox.jpg' },
+                    { name: 'Cobre', desc: 'Tenedor mesa color cobre premium', price: 3.00, imageUrl: 'https://www.alquilereskava.com/2793-thickbox_default/tenedor-mesa-cobre.jpg' },
+                    { name: 'Eclipse mango negro', desc: 'Tenedor mesa eclipse dorado mango negro lujo', price: 5.50, imageUrl: 'https://www.alquilereskava.com/4910-thickbox_default/tenedor-mesa-eclipse-dorado-mango-negro.jpg' },
+                    { name: 'Personalizado', desc: 'Fajinado de cubiertos propios', price: 0.75, imageUrl: null }
+                ]
+            }
+        ];
+
+        let currentPage = 0;
+        let selections = {};
+
+        function init() {
+            const container = document.getElementById('pages-container');
+            catalogData.forEach((cat, index) => {
+                const pageDiv = document.createElement('div');
+                pageDiv.className = `page ${index === 0 ? 'active' : ''}`;
+                pageDiv.id = `page-${index}`;
+                
+                pageDiv.innerHTML = `
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-slate-800">${cat.title}</h2>
+                        <p class="text-slate-500">${cat.description}</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        ${cat.options.map((opt, optIndex) => `
+                            <div onclick="selectOption('${cat.id}', ${optIndex}, ${opt.price}, '${opt.name}')" 
+                                 id="opt-${cat.id}-${optIndex}"
+                                 class="group cursor-pointer border border-slate-200 p-4 rounded-2xl hover:border-blue-300 hover:shadow-md transition-all flex flex-col h-full bg-white">
+                                
+                                ${opt.imageUrl ? 
+                                    `<div class="image-container">
+                                        <img src="${opt.imageUrl}" alt="${opt.name}" onerror="this.parentElement.innerHTML='<div class=\\'image-placeholder\\'>[Imagen de ${opt.name}]</div>'">
+                                    </div>` : 
+                                    `<div class="image-placeholder">
+                                        ${opt.name === 'Personalizado' ? 'Materiales propios' : `[${cat.title} ${opt.name}]`}
+                                    </div>`
+                                }
+
+                                <div class="flex justify-between items-start mb-1 mt-auto">
+                                    <span class="font-bold text-slate-800 text-sm leading-tight">${opt.name}</span>
+                                    <span class="text-blue-600 font-bold text-sm ml-2">$${opt.price.toFixed(2)}</span>
+                                </div>
+                                <p class="text-[10px] text-slate-500 leading-tight">${opt.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Banner Rectangular de Ver Más -->
+                    <a href="${cat.moreLink}" target="_blank" 
+                       class="mb-10 w-full p-6 border-2 border-dashed border-blue-200 rounded-3xl bg-blue-50/50 hover:bg-blue-50 hover:border-blue-400 transition-all flex flex-col sm:flex-row items-center justify-between group gap-4">
+                        <div class="flex items-center gap-4 text-left">
+                            <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-blue-900 text-lg">¿Buscas algo diferente?</h4>
+                                <p class="text-sm text-blue-700">Explora el catálogo completo de ${cat.title} en nuestra web oficial.</p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold shadow-lg shadow-blue-200 group-hover:bg-blue-700 transition-colors whitespace-nowrap">
+                            Ver todo el catálogo
+                        </div>
+                    </a>
+
+                    <!-- Selector de Cantidades con Slider -->
+                    <div class="bg-slate-50 border border-slate-200 p-8 rounded-3xl">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-800">Cantidad para ${cat.title}</h4>
+                                <p class="text-sm text-slate-500">Desliza para ajustar el número total de unidades requeridas.</p>
+                            </div>
+                            <div class="flex items-end gap-2">
+                                <span id="qty-display-${cat.id}" class="text-5xl font-black text-blue-600 leading-none">0</span>
+                                <span class="text-slate-400 font-bold uppercase tracking-widest text-xs mb-1">Unidades</span>
+                            </div>
+                        </div>
+                        <div class="relative px-2">
+                            <input type="range" min="0" max="500" step="5" value="${selections[cat.id]?.quantity || 0}" 
+                                   oninput="updateQuantity('${cat.id}', this.value)"
+                                   class="w-full">
+                            <div class="flex justify-between mt-4 text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
+                                <span>0</span>
+                                <span>100</span>
+                                <span>200</span>
+                                <span>300</span>
+                                <span>400</span>
+                                <span>500+</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(pageDiv);
+            });
+            updateNavigation();
+        }
+
+        window.selectOption = (catId, optIndex, price, name) => {
+            const options = document.querySelectorAll(`[id^="opt-${catId}-"]`);
+            options.forEach(el => el.classList.remove('card-selected'));
+            
+            const selectedEl = document.getElementById(`opt-${catId}-${optIndex}`);
+            if(selectedEl) selectedEl.classList.add('card-selected');
+            
+            if (!selections[catId]) selections[catId] = { quantity: 0 };
+            selections[catId].price = price;
+            selections[catId].name = name;
+            calculateTotal();
+        };
+
+        window.updateQuantity = (catId, val) => {
+            const quantity = parseInt(val) || 0;
+            if (!selections[catId]) selections[catId] = { price: 0, name: 'No seleccionado' };
+            selections[catId].quantity = quantity;
+            
+            // Actualizar visualización en tiempo real
+            const display = document.getElementById(`qty-display-${catId}`);
+            if(display) display.innerText = quantity;
+            
+            calculateTotal();
+        };
+
+        function calculateTotal() {
+            let total = 0;
+            const summaryDiv = document.getElementById('summary-items');
+            summaryDiv.innerHTML = '';
+
+            Object.keys(selections).forEach(key => {
+                const item = selections[key];
+                const subtotal = item.price * (item.quantity || 0);
+                total += subtotal;
+
+                if (item.quantity > 0) {
+                    summaryDiv.innerHTML += `
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800/50">
+                            <div class="flex flex-col">
+                                <span class="font-medium text-slate-100">${key.charAt(0).toUpperCase() + key.slice(1)}</span>
+                                <span class="text-xs text-slate-500">${item.name} x ${item.quantity}</span>
+                            </div>
+                            <span class="font-bold text-blue-300">$${subtotal.toFixed(2)}</span>
+                        </div>
+                    `;
+                }
+            });
+
+            document.getElementById('total-price').innerText = `$${total.toFixed(2)}`;
+        }
+
+        window.nextPage = () => {
+            if (currentPage < catalogData.length - 1) {
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                currentPage++;
+                document.getElementById(`page-${currentPage}`).classList.add('active');
+                updateNavigation();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showFinal();
+            }
+        };
+
+        window.prevPage = () => {
+            if (currentPage > 0) {
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                currentPage--;
+                document.getElementById(`page-${currentPage}`).classList.add('active');
+                updateNavigation();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        function updateNavigation() {
+            const progress = ((currentPage + 1) / catalogData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('step-percentage').innerText = `${Math.round(progress)}%`;
+            document.getElementById('step-label').innerText = `Paso ${currentPage + 1}: ${catalogData[currentPage].title}`;
+            
+            document.getElementById('prev-btn').disabled = (currentPage === 0);
+            document.getElementById('next-btn').innerText = (currentPage === catalogData.length - 1) ? 'Ver Presupuesto' : 'Siguiente';
+        }
+
+        function showFinal() {
+            document.getElementById('app-content').classList.add('hidden');
+            document.getElementById('final-summary').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        init();
+    </script>
+</body>
+</html>
